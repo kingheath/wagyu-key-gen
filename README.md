@@ -1,7 +1,7 @@
 # Wagyu Key Gen
 [![gitpoap badge](https://public-api.gitpoap.io/v1/repo/stake-house/wagyu-key-gen/badge)](https://www.gitpoap.io/gh/stake-house/wagyu-key-gen)
 
-Wagyu Key Gen is a GUI application providing functionality to the [eth2.0-deposit-cli](https://github.com/ethereum/eth2.0-deposit-cli). It is a React app running in Electron.  See `src/electron/` for the simple electron app and `src/react/` for where the magic happens.
+Wagyu Key Gen is a GUI application providing functionality to the [staking-deposit-cli](https://github.com/ethereum/staking-deposit-cli). It is a React app running in Electron.  See `src/electron/` for the simple electron app and `src/react/` for where the magic happens.
 
 ### Download wagyu at [https://wagyu.gg](https://wagyu.gg)
 
@@ -96,7 +96,7 @@ Execute all those commands in your terminal to setup your dev environment.  You 
 
 ```console
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/wagyu/.zprofile
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/$USER/.zprofile
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 git --version
@@ -149,7 +149,7 @@ If you would like to help us with funding this project, you can donate with our 
 
 ## Support
 Reach out to the EthStaker community:
- - on [discord](https://discord.io/ethstaker)
+ - on [discord](https://dsc.gg/ethstaker)
  - on [reddit](https://www.reddit.com/r/ethstaker/)
 
 ## License
