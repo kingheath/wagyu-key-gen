@@ -57,10 +57,11 @@ const NetworkPickerModal = ({onClose, showModal}: NetworkPickerModalParams) => {
         <FormControl variant="standard" focused>
           <RadioGroup aria-label="gender" name="gender1" value={formNetwork} onChange={onNetworkChange}>
             <FormControlLabel value={Network.MAINNET} control={<Radio />} label={Network.MAINNET} />
+            <FormControlLabel value={Network.GNOSIS} control={<Radio />} label={Network.GNOSIS} />
             <Divider />
             <Typography className="tw-text-xl tw-mt-5 tw-mb-4">Testnets</Typography>
-            <FormControlLabel value={Network.HOLESKY} control={<Radio />} label={Network.HOLESKY} />
-            <FormControlLabel value={Network.GOERLI} control={<Radio />} label={Network.GOERLI} />
+            <FormControlLabel value={Network.HOODI} control={<Radio />} label={Network.HOODI} />
+            <FormControlLabel value={Network.CHIADO} control={<Radio />} label={Network.CHIADO} />
           </RadioGroup>
 
           <Button

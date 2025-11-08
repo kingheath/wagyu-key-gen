@@ -1,7 +1,33 @@
 import { StepKey } from './types';
+import { Network, NetworkConfig } from './types';
 
 export const MNEMONIC_ERROR_SEARCH = "That is not a valid mnemonic";
 export const VALID_MNEMONIC_LENGTHS = [12, 15, 18, 21, 24];
+export const ETH_TO_GWEI = 10 ** 9;
+
+export const getDepositAmountLimits = (network: Network) => {
+  const multiplier = NetworkConfig[network].multiplier;
+  return {
+    min: 1 / multiplier,
+    max: 2048 / multiplier,
+  };
+};
+
+export const formatDepositAmountError = (network: Network): string => {
+  const { min, max } = getDepositAmountLimits(network);
+  return `Amount must be between ${min} and ${max}.`;
+};
+
+export const formatAmountTooltip = (network: Network): string => {
+  const { min, max } = getDepositAmountLimits(network);
+  return `Enter the amount you would like to deposit for each validator. This value must be between ${min} and ${max} and can not have greater precision than 1 gwei. You must have withdrawal credentials defined and set "compounding".`;
+};
+
+export const formatCompoundingTooltip = (network: Network): string => {
+  const { max } = getDepositAmountLimits(network);
+  const value = 32 / NetworkConfig[network].multiplier;
+  return `Compounding Credentials increases your maximum effective balance from ${value} to ${max} ETH.`;
+};
 
 export const errors = {
 	MNEMONIC_LENGTH_ERROR: `The Secret Recovery Phrase must be ${VALID_MNEMONIC_LENGTHS.slice(0, -1).join(", ")}, or ${VALID_MNEMONIC_LENGTHS.slice(-1)} words in length. Please verify each word and try again.`,
@@ -10,7 +36,7 @@ export const errors = {
 	NUMBER_OF_KEYS: "Please input a number between 1 and 1000.",
 	ADDRESS_FORMAT_ERROR: "Please enter a valid Ethereum address.",
 	WITHDRAW_ADDRESS_REQUIRED: "Please enter an Ethereum address.",
-	PASSWORD_STRENGTH: "Password must be at least 8 characters.",
+	PASSWORD_STRENGTH: "Password must be at least 12 characters.",
 	PASSWORD_MATCH: "Passwords don't match.",
 	STARTING_INDEX: "Please input start index.",
 	NON_NEGATIVE_INDEX: "Start index can not be a negative number",
@@ -28,7 +54,7 @@ export const errors = {
 export const tooltips = {
 	IMPORT_MNEMONIC: "If you've already created a Secret Recovery Phrase, you can use it to regenerate your original keys, create more keys, or generate a BLS to execution change by importing the phrase here.",
 	NUMBER_OF_KEYS: "Enter how many new validator keys you'd like to create.",
-	PASSWORD: "Pick a strong password (at least 8 characters) that will be used to protect your keys.",
+	PASSWORD: "Pick a strong password (at least 12 characters) that will be used to protect your keys.",
 	STARTING_INDEX: "Each key is created sequentially, so we need to know how many you've created with this Secret Recovery Phrase in the past in order to create some new ones for you.",
 	ETH1_WITHDRAW_ADDRESS: "An optional Ethereum address for the withdrawal credentials.",
 	BTEC_WITHDRAW_ADDRESS: "An Ethereum address for withdrawal. There is where your validator balance and rewards will go.",
@@ -45,8 +71,8 @@ export const stepLabels = {
 	[StepKey.KeyGeneration]: 'Create Validator Key Files',
 	[StepKey.Finish]: 'Finish',
 	[StepKey.BTECConfiguration]: 'Configure Withdrawal Address',
-  [StepKey.BTECGeneration]: 'Create Credentials Change',
-  [StepKey.FinishBTEC]: 'Finish'
+	[StepKey.BTECGeneration]: 'Create Credentials Change',
+	[StepKey.FinishBTEC]: 'Finish'
 };
 
 export const CreateMnemonicFlow = [StepKey.MnemonicGeneration, StepKey.KeyConfiguration, StepKey.KeyGeneration, StepKey.Finish];
